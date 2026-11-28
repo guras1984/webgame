@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27685c"><meta name="description" content="통장 잔고 0원, 야망은 세계 1위. 이상한 동료들과 길거리에서 달까지, 한푼제국을 세워 보세요."><title>한푼제국 · 거지왕 키우기</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27685c"><meta name="description" content="통장 잔고 0원, 야망은 세계 1위. 이상한 동료들과 길거리에서 달까지, 한푼제국을 세워 보세요."><title>한푼제국 · 거지왕 키우기</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./arcade.css?v=1.1">
 </head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -41,7 +41,7 @@
       <div class="touch-income-row"><span id="tap-value">화면 터치 +10원</span><button id="power-quick" class="power-quick"><svg><use href="#i-bolt"/></svg><span>구걸력 강화</span><b id="power-quick-cost">40원</b></button></div>
       <div class="skills-row" id="skills"></div>
       <div class="next-goal" id="next-goal"></div>
-      <button class="showtime-banner" id="showtime"><span class="showtime-art">₩<i>₩</i><b>₩</b></span><span><strong>하늘에서 돈이 내린다면?</strong><small id="showtime-description">15초 동전 줍기 · 영수증은 피하세요!</small></span><span class="showtime-status" id="showtime-status">도전</span></button>
+      <button class="showtime-banner" id="showtime" aria-label="동전 줍기 쇼타임"><span class="showtime-art">₩<i>₩</i><b>₩</b></span><span><strong>하늘에서 돈이 내린다면?</strong><small id="showtime-description">15초 동전 줍기 · 영수증은 피하세요!</small></span><span class="showtime-status" id="showtime-status">도전</span></button>
       <div class="bottom-note"><span id="saving-note">쉬는 동안도 식구들은 일합니다. 최대 12시간 자동 수입.</span><button id="guide">하는 법</button></div>
     </section>
     <section class="manage-column" id="management" aria-label="제국 경영">
@@ -55,5 +55,5 @@
 </div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <dialog id="modal"><div class="dialog-top"><span id="modal-label">회장실 긴급 공지</span><button class="icon-button" id="modal-close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div><div id="modal-content"></div></dialog>
-<noscript>한푼제국을 플레이하려면 JavaScript를 켜 주세요.</noscript><script type="module" src="./app.js"></script>
+<noscript>한푼제국을 플레이하려면 JavaScript를 켜 주세요.</noscript><script type="module" src="./app.js?v=1.1"></script>
 </body></html>
