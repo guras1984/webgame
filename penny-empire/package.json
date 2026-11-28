@@ -1,0 +1,1 @@
+{"name":"penny-empire","version":"1.0.0","private":true,"type":"module","description":"한푼제국 — 회장님은 오늘도 구걸 중","scripts":{"dev":"node tools/serve.mjs","start":"node tools/serve.mjs","test":"node --test tests/*.test.mjs"}}
