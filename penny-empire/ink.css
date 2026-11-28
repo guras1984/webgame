@@ -1,0 +1,353 @@
+/* Last-layer rough comic skin. Geometry/layout stays in arcade.css. */
+:root { --ink: #292820; --hand: 'Gaegu', 'Malgun Gothic', cursive; --comic-paper: #ffedbb; --comic-gold: #efb83e; }
+html, body, button, input, textarea, select, dialog { font-family: var(--hand); font-weight: 700; }
+body { font-size: 20px; }
+body { background: #9c9f74; background-image: radial-gradient(#535b3d28 1px, transparent 1px); background-size: 9px 9px; color: var(--ink); }
+.game { max-width: 520px; border-left: 3px solid var(--ink); border-right: 3px solid var(--ink); background: #d7bc7b; box-shadow: 7px 0 #29282030, -7px 0 #29282030; }
+.game-layout { grid-template-rows: minmax(0, 60fr) minmax(0, 40fr); }
+.game :is(h1,h2,h3,h4,strong,b,small,span,p,button), dialog :is(h1,h2,h3,strong,b,small,span,p,button) { font-family: var(--hand); }
+.game-header { height: 38px; min-height: 38px; background: #a36b46; border-bottom: 3px solid var(--ink); color: #fff0bc; padding-left: 9px; padding-right: 9px; }
+.logo { gap: 6px; }
+.logo strong { font-size: 25px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; text-shadow: 1px 2px #583e2c; transform: rotate(-2deg); display: block; }
+.logo-crown { border: 2px solid var(--ink); border-radius: 2px 5px 1px 3px; background: #edbf4e; box-shadow: 2px 2px var(--ink); transform: rotate(-7deg); }
+.currency-chip { border: 2px solid var(--ink); border-radius: 2px 4px 1px 3px; background: #f2d393; color: #3f3428; box-shadow: 1px 2px #443222; padding: 0 6px; font-size: 17px; line-height: 19px; }
+.currency-chip b { font-size: 18px; font-weight: 700; }
+.cap-chip { background: #f6c754; transform: rotate(1.5deg); }
+.fame-chip { background: #c5a2c5; transform: rotate(-1deg); }
+.cap-icon { border-color: #76552b; background: #dba336; }
+.icon-button { color: #fff0c1; border-radius: 1px; }
+.game-header .icon-button:focus-visible { outline-color: #ffe8a0; }
+.scene-wrap { outline: 3px solid var(--ink); outline-offset: -3px; box-shadow: none; background: #dfcf99; }
+.money-board { background: transparent; color: #fff0b0; text-shadow: none; }
+.cash-row { height: 43px; gap: 6px; }
+.cash-row strong { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -1.7px; color: #fff0ac; text-shadow: -1px -1px #383227, 1px -1px #383227, -1px 1px #383227, 2px 3px #383227; }
+.coin-emblem { border: 2px solid #3c3529; background: #e9b840; color: #694921; box-shadow: 1px 2px #59442c; font-size: 24px; font-weight: 700; }
+.won { font-size: 23px; color: #ffefb3; text-shadow: 1px 2px #383227; padding-top: 5px; }
+.income-row { gap: 7px; margin-top: 1px; color: #3c3d29; font-size: 16px; line-height: 18px; }
+.income-row > span:first-child { display: inline-flex; align-items: baseline; padding: 0 5px; border: 1.5px solid #4e4d35; background: #f9eab5; border-radius: 1px 3px 2px 0; box-shadow: 1px 1px #4a432733; transform: rotate(-1deg); }
+.income-row b { font-size: 18px; color: #3d5937; margin-left: 5px; }
+.income-row small { font-size: 14px; margin-left: 2px; }
+.district-label, .day-label { background: #eacb7e; border: 2px solid var(--ink); border-radius: 1px 4px 0 3px; box-shadow: 2px 2px #38352a; color: #4e4633; }
+.district-label { font-size: 15px; line-height: 16px; padding: 3px 6px; transform: rotate(-1.4deg); }
+.district-label small { font-size: 14px; }
+.day-label { transform: rotate(3deg); }
+.speech-bubble { background: #fff0bf; border: 3px solid var(--ink); border-radius: 2px 7px 1px 5px; box-shadow: 3px 3px var(--ink); }
+.speech-bubble p { font-size: 18px; font-weight: 700; line-height: 1.05; letter-spacing: -.4px; }
+.speech-bubble i { background: #fff0bf; border-color: var(--ink); border-width: 0 3px 3px 0; }
+.skill-button { border: 2px solid var(--ink); border-radius: 2px 5px 1px 3px; background: #eec34f; background-image: none; box-shadow: 2px 3px #3a392b; }
+.skill-button:nth-child(2) { transform: rotate(2deg); background: #b1c88c; }
+.skill-button:nth-child(3) { transform: rotate(-2deg); background: #e7b397; }
+.skill-button small { font-size: 13px; font-weight: 700; line-height: 15px; border: 1.5px solid #4b4530; border-radius: 1px; background: #ffedb8; color: #4c422d; }
+.skill-button.active { background: #ffdb5d; border-color: #4b3926; box-shadow: 2px 3px #4b3926, 0 0 9px #ffe68388; }
+.showtime-banner { border: 3px solid var(--ink); border-radius: 2px 5px 0 4px; background: #c3d58f; box-shadow: 2px 3px var(--ink); }
+.showtime-art { font-family: var(--hand); font-weight: 700; color: #574c2b; }
+.next-goal { background: #e1bd73; border-top: 3px solid #39392a; border-bottom: 1px solid #9e824d; gap: 5px; }
+.next-goal > b { font-size: 16px; font-weight: 700; line-height: 18px; color: #4d422f; }
+.next-goal .goal-icon { font-size: 18px; color: #574321; }
+.goal-fraction { font-size: 14px; font-weight: 700; color: #5b6340; }
+.next-goal > button { border: 2px solid #4b3d28; border-radius: 1px 3px 0 2px; background: #f9da6b; font-size: 16px; line-height: 16px; min-height: 21px; padding: 0 6px; transform: rotate(-1deg); }
+.goal-progress { background: #b7b07c; border-radius: 0; }
+.goal-progress > span { border-radius: 0; background: #81915d; }
+
+.manage-column { background: #d7bc83; border-top: 3px solid var(--ink); }
+.management-title { height: 32px; min-height: 32px; background: #edcd7e; border-bottom: 2px solid #625536; padding: 2px 10px; }
+.management-title h1 { font-size: 23px; font-weight: 700; line-height: 26px; letter-spacing: -1px; transform: rotate(-.7deg); }
+.count-badge { border: 1.5px solid #685b3d; border-radius: 1px 3px 0 2px; background: #f5e7ad; color: #666241; font-size: 16px; line-height: 17px; padding: 0 5px; transform: rotate(2deg); }
+.panel { background: #d9bf85; padding: 5px 7px 10px; scrollbar-color: #7d7952 #d9bf85; }
+.shop-tools, .panel-subtabs { background: #d9bf85; }
+.shop-tools { min-height: 29px; padding-bottom: 4px; }
+.team-chain { font-size: 14px; font-weight: 700; color: #5c613b; }
+.team-chain b { font-size: 17px; }
+.bulk-toggle { border: 2px solid #514d32; border-radius: 1px; box-shadow: 1px 1px #514d32; }
+.bulk-toggle button { min-height: 22px; padding: 0 8px; background: #ead9a2; color: #655e3e; font-size: 18px; font-weight: 700; line-height: 21px; }
+.bulk-toggle button.active { background: #6d8553; color: #fff0bf; }
+.crew-list { gap: 5px; }
+.crew-card { grid-template-columns: 68px minmax(0,1fr) 102px; gap: 7px; min-height: 80px; padding: 3px 4px; border: 2px solid #4d4935; border-radius: 1px 4px 1px 2px; background: #f3e2af; box-shadow: 2px 2px #77643d; }
+.crew-card:nth-child(2n) { background: #eddda8; }
+.crew-card.affordable { border-color: #474b2d; }
+.crew-card.locked { background: #c7c5a3; border-color: #7e8161; box-shadow: 2px 2px #9a9470; }
+.crew-card.locked .portrait { filter: grayscale(.55); opacity: .74; }
+.portrait { width: 68px; height: 68px; border: 2px solid #413e2d; border-radius: 1px 5px 0 3px; box-shadow: 1px 1px #6e6243; }
+.crew-card:nth-child(2n) .portrait { transform: rotate(1.2deg); }
+.crew-card:nth-child(3n) .portrait { transform: rotate(-1.4deg); }
+.portrait-level { border-top: 2px solid #3e4930; background: #62754b; color: #ffedb5; font-size: 14px; font-weight: 700; line-height: 15px; }
+.portrait-lock { background: #676d4247; }
+.crew-info h2 { font-size: 22px; font-weight: 700; line-height: 23px; letter-spacing: -1.2px; margin-bottom: 2px; padding: 1px 0; transform: rotate(-.8deg); transform-origin: left center; color: #393726; }
+.crew-card:nth-child(2n) .crew-info h2 { transform: rotate(.7deg); }
+.crew-stat { color: #48643b; font-size: 17px; font-weight: 700; line-height: 18px; gap: 3px; }
+.crew-stat b { font-weight: 700; }
+.crew-stat small { color: #7c8059; font-size: 14px; }
+.crew-stat svg { width: 13px; height: 13px; stroke: #87632d; }
+.crew-stars { gap: 2px; margin-top: 5px; }
+.crew-stars i { height: 4px; border-radius: 0; background: #c3bf89; }
+.crew-stars i.filled { background: #879650; }
+.buy-button { border: 2px solid #4d3c25; border-radius: 1px 4px 0 2px; background: #eebb43; background-image: none; box-shadow: 2px 3px #7a5b2f; color: #4f3b22; font-size: 18px; font-weight: 700; line-height: 19px; }
+.buy-button strong { font-size: 22px; font-weight: 700; line-height: 22px; letter-spacing: -.8px; }
+.buy-button.teal { background: #8da366; border-color: #354931; box-shadow: 2px 3px #586442; color: #fff1c2; }
+.buy-button:disabled { background: #cbc7a2; background-image: none; border-color: #8d9270; box-shadow: 1px 2px #9b9c78; color: #8f9275; }
+.crew-card > .buy-button { height: 58px; padding: 3px 17px 3px 6px; transform: rotate(-.9deg); }
+.crew-card:nth-child(2n) > .buy-button { transform: rotate(.7deg); }
+.crew-card .buy-button strong { font-size: 22px; line-height: 22px; letter-spacing: -.9px; }
+.buy-label { font-size: 17px; font-weight: 700; line-height: 18px; }
+.buy-plus { font-size: 28px; font-weight: 700; color: #8f6329; right: 4px; }
+.buy-button:active:not(:disabled) { box-shadow: 1px 1px #58492a; }
+
+.panel-subtabs { gap: 5px; padding-bottom: 6px; }
+.panel-subtabs button { min-height: 29px; padding: 1px 12px; border: 2px solid #6c6140; border-radius: 1px 3px 0 2px; background: #c8b47e; color: #615a38; box-shadow: 1px 2px #98814c; font-size: 19px; font-weight: 700; }
+.panel-subtabs button.active { background: #7d9460; border-color: #4a5737; color: #fff1bf; }
+.asset-card, .district-card, .supply-card { border: 2px solid #675d3c; border-radius: 1px 5px 0 3px; background: #f0dda5; background-image: none; box-shadow: 2px 2px #8e764a; }
+.asset-card.owned, .district-card.current { background: #d7d99d; border-color: #687c46; }
+.asset-card h2, .district-card h2 { font-size: 20px; font-weight: 700; line-height: 21px; letter-spacing: -1px; margin-bottom: 3px; transform: rotate(-1deg); }
+.asset-card:nth-child(2n) h2, .district-card:nth-child(2n) h2 { transform: rotate(.8deg); }
+.asset-level { border: 1.5px solid #766139; border-radius: 1px; background: #edcd76; color: #70542a; font-size: 13px; font-weight: 700; padding: 0 4px; transform: rotate(3deg); }
+.asset-stat { font-size: 18px; font-weight: 700; line-height: 18px; color: #596d3c; }
+.asset-stat small { font-size: 14px; color: #7b8154; }
+.asset-buff { color: #8c7541; font-size: 14px; line-height: 16px; }
+.asset-card .buy-button, .district-card .buy-button { min-height: 33px; font-size: 17px; line-height: 18px; padding: 3px 5px; }
+.asset-card .buy-button strong, .district-card .buy-button strong { font-size: 19px; line-height: 20px; }
+.owned-tag { font-size: 16px; font-weight: 700; }
+.district-multi { font-size: 19px; font-weight: 700; line-height: 20px; color: #687d3d; }
+.gate-hint { font-size: 14px; line-height: 15px; color: #8c8056; }
+.section-label { color: #655635; font-size: 21px; font-weight: 700; line-height: 22px; margin-top: 12px; }
+.section-label > span { font-size: 16px; }
+.boss-upgrade { border: 2px solid #695631; border-radius: 1px 5px 0 3px; background: #ebcb78; background-image: none; box-shadow: 2px 2px #a18045; }
+.boss-portrait { border: 2px solid #6d5938; border-radius: 1px 5px 0 3px; background: #d8ba77; }
+.boss-upgrade h2, .bowl-upgrade h2 { font-size: 27px; line-height: 28px; font-weight: 700; letter-spacing: -1px; transform: rotate(-1deg); }
+.boss-upgrade > div > strong { font-size: 24px; line-height: 25px; color: #8e602a; font-weight: 700; }
+.boss-upgrade strong small, .bowl-upgrade .mini-label { font-size: 15px; }
+.boss-upgrade .buy-button strong { font-size: 22px; }
+.mini-label { font-size: 15px; color: #8e713b; }
+.power-perks span, .bowl-upgrade .power-perks span { border: 1px solid #b19455; border-radius: 0; background: #dfc070; color: #7c642e; font-size: 13px; padding: 0 3px; }
+.policy-card { border: 2px solid #998957; border-radius: 1px 3px 0 2px; background: #c9c995; }
+.policy-card.selected { border-color: #617a3e; background: #d9de98; }
+.policy-card b { font-size: 18px; font-weight: 700; line-height: 19px; }
+.policy-card small { font-size: 13px; line-height: 14px; color: #7d8053; }
+.policy-symbol { color: #8a733a; }
+.supply-card b { font-size: 21px; font-weight: 700; line-height: 22px; }
+.supply-card small { font-size: 14px; line-height: 16px; color: #8a7850; }
+.supply-card .buy-button { min-height: 31px; font-size: 20px; }
+.relic-card { border: 2px solid #8e728b; border-radius: 1px 4px 0 3px; background: #dec1ce; box-shadow: 2px 2px #ac8c9d; }
+.relic-card h2 { font-size: 17px; font-weight: 700; line-height: 18px; }
+.relic-card small { min-height: 29px; font-size: 13px; line-height: 14px; color: #8d6e84; }
+.relic-card .buy-button { background: #c5a0c2; border-color: #795b78; box-shadow: 1px 2px #957593; color: #694a68; font-size: 17px; }
+.journey-card { border: 2px solid #7d8054; border-radius: 1px 4px 0 3px; background: #d7d7a1; box-shadow: 1px 2px #a7a16c; }
+.journey-card h2 { font-size: 20px; font-weight: 700; line-height: 21px; }
+.journey-card small { font-size: 14px; line-height: 15px; color: #7c8151; }
+.journey-card .buy-button { font-size: 18px; }
+.prestige-card { border: 2px solid #8b678f; border-radius: 1px 4px 0 3px; background: #d4b5d0; box-shadow: 2px 2px #ab8bad; }
+.prestige-card h2 { font-size: 25px; line-height: 25px; font-weight: 700; }
+.prestige-card > div > span { font-size: 24px; font-weight: 700; }
+.prestige-card small { font-size: 13px; line-height: 14px; }
+.prestige-card .buy-button { background: #c49ac6; font-size: 19px; border-color: #795680; box-shadow: 1px 2px #9f78a6; }
+.collection-tile { border: 2px solid #7a7250; border-radius: 1px 4px 0 3px; background: #e7d49a; box-shadow: 1px 2px #9e8b56; }
+.collection-tile .portrait { border-radius: 1px 5px 0 3px; }
+.collection-tile b { font-size: 17px; line-height: 18px; font-weight: 700; letter-spacing: -.8px; }
+.collection-tile small { font-size: 14px; line-height: 15px; color: #7f8054; }
+.synergy-card { border: 2px solid #7b8256; border-radius: 1px 4px 0 3px; background: #caca96; }
+.synergy-card.active { border-color: #647a3c; background: #d9dd9c; }
+.synergy-faces > span { border: 1.5px solid #7b7952; border-radius: 1px 3px 0 2px; }
+.synergy-card > b { font-size: 17px; font-weight: 700; line-height: 18px; }
+.synergy-card small { font-size: 15px; line-height: 16px; color: #7a7e4e; }
+.achievement-card { border: 2px solid #83764b; border-radius: 1px 4px 0 3px; background: #ead39a; box-shadow: 1px 2px #aa925b; }
+.achievement-card h2 { font-size: 19px; font-weight: 700; line-height: 20px; }
+.achievement-card small { font-size: 14px; line-height: 15px; color: #8a8054; }
+.achievement-card .buy-button { font-size: 17px; }
+
+.touch-income-row .power-quick { border: 3px solid #463b28; border-radius: 1px 5px 0 3px; background: #eec65a; background-image: none; color: #4d3e26; box-shadow: 3px 3px #51432b; transform: rotate(-2deg); }
+#bowl-quick-level { font-size: 14px; line-height: 14px; font-weight: 700; }
+.touch-income-row .power-quick b { font-size: 19px; line-height: 20px; font-weight: 700; }
+.bowl-plus { font-size: 31px; color: #8c6029; font-weight: 700; }
+.mobile-nav { height: calc(58px + var(--safe)); min-height: 58px; background: #8f7848; background-image: none; border-top: 3px solid #343627; padding-top: 4px; gap: 5px; }
+.mobile-nav button { border: 2px solid #373b28; border-radius: 1px 4px 0 3px; background: #c6c397; background-image: none; color: #5b6540; box-shadow: 2px 2px #4e4b2d; font-size: 17px; line-height: 17px; font-weight: 700; }
+.mobile-nav button:nth-child(1) { transform: rotate(-1.2deg); }
+.mobile-nav button:nth-child(2) { transform: rotate(.6deg); }
+.mobile-nav button:nth-child(4) { transform: rotate(-.8deg); }
+.mobile-nav button:nth-child(5) { transform: rotate(1.3deg); }
+.mobile-nav button.active { border-color: #594325; background: #edc154; background-image: none; color: #6b4c26; box-shadow: 2px 3px #51452c; }
+.mobile-nav button svg { width: 23px; height: 23px; stroke-width: 2.2; }
+.mobile-nav button.active svg { fill: #d9a84166; stroke: #805b2b; }
+.fever-meter { border-radius: 1px 5px 0 3px; border: 2px solid #3d352c; background: #625144; box-shadow: 2px 2px #3d352c; }
+.fever-label { font-size: 14px; line-height: 13px; font-weight: 700; letter-spacing: 0; }
+.fever-time { font-size: 15px; line-height: 13px; font-weight: 700; }
+.fever-track, .fever-fill { border-radius: 0; }
+.fever-track { border-color: #332c25; background: #3a3430; }
+.effect-chip { border: 2px solid #5f5139; border-radius: 1px 4px 0 3px; box-shadow: 1px 2px #4e4534; }
+.effect-chip > b { border-radius: 0; font-size: 14px; line-height: 13px; font-weight: 700; }
+.effect-chip > small { border-radius: 0; font-size: 12px; line-height: 12px; font-weight: 700; }
+.floating-money { font-family: var(--hand); font-size: 33px; font-weight: 700; color: #ffe46f; text-shadow: -1px -1px #46352a, 1px -1px #46352a, -1px 1px #46352a, 2px 2px #46352a; }
+.floating-money.critical { font-size: 43px; color: #ffd392; }
+.hire-pop { border: 3px solid var(--ink); border-radius: 1px 6px 0 4px; background: #f0d586; box-shadow: 4px 4px #4a432e; }
+.hire-pop > span { border-radius: 1px 4px 0 2px; border: 2px solid #735630; }
+.hire-pop small { font-size: 19px; line-height: 20px; font-weight: 700; color: #927039; }
+.hire-pop b { font-size: 28px; line-height: 29px; font-weight: 700; }
+.item-burst > b { border: 3px solid #58402b; border-radius: 1px 5px 0 3px; background: #f6dda0; box-shadow: 3px 3px #4c402a66; font-size: 23px; line-height: 24px; font-weight: 700; }
+.toast { border: 2px solid #4e432d; border-radius: 1px 5px 0 3px; background: #f6dda0; color: #4e432d; box-shadow: 3px 3px #4e432d55; font-family: var(--hand); font-size: 20px; line-height: 1.1; font-weight: 700; padding: 7px 12px; }
+dialog { border: 3px solid var(--ink); border-radius: 2px 8px 0 5px; background: #f4e2b1; color: #41392a; box-shadow: 7px 7px #2a2d2270; }
+dialog::backdrop { background: #252a217a; backdrop-filter: none; }
+.dialog-top { border-color: #b39c64; }
+#modal-label { font-size: 17px; font-weight: 700; letter-spacing: -.2px; color: #877344; }
+dialog .icon-button { color: #615136; }
+dialog h2 { font-size: 32px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; }
+dialog h3 { font-size: 25px; font-weight: 700; }
+dialog p, .guide-list { font-size: 21px; font-weight: 700; line-height: 1.35; color: #746441; }
+dialog .wide-button, dialog .secondary-button { border: 2px solid #6f552d; border-radius: 1px 5px 0 3px; background: #e7b84d; box-shadow: 2px 3px #98743c; color: #5f4425; min-height: 43px; font-size: 23px; font-weight: 700; line-height: 24px; }
+dialog .secondary-button { background: #bdc58b; color: #53633b; border-color: #67734a; box-shadow: 2px 3px #859060; }
+dialog .text-button { font-size: 20px; font-weight: 700; }
+.setting-row { font-size: 23px; line-height: 25px; border-color: #c4ad73; }
+.setting-row small { font-size: 17px; line-height: 19px; }
+.toggle { border: 2px solid #6f6748; border-radius: 2px; background: #b9b392; }
+.toggle:before { border-radius: 0; background: #f3dfa5; }
+.toggle.on { background: #8da16c; }
+.install-tip { border: 2px solid #b29d64; border-radius: 1px 4px 0 3px; background: #e9d59a; font-size: 19px; line-height: 1.35; }
+.save-code, textarea.save-code, #save-code, #import-code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.5; border: 2px solid #b7a16c; border-radius: 0; background: #fff0c4; color: #4b4a32; }
+.big-reward { font-family: var(--hand); font-size: 43px; font-weight: 700; }
+.detail-stats { font-size: 19px; color: #8e7c4d; }
+.detail-stats b { font-size: 27px; font-weight: 700; color: #627c43; }
+
+@media (max-width: 520px) { .game { max-width: none; border: 0; } }
+@media (min-width: 500px) {
+  .crew-card { grid-template-columns: 76px minmax(0,1fr) 117px; min-height: 87px; gap: 10px; }
+  .crew-card .portrait { width: 76px; height: 76px; }
+  .crew-info h2 { font-size: 25px; line-height: 26px; }
+  .crew-card > .buy-button { height: 63px; }
+  .crew-card .buy-button strong { font-size: 25px; line-height: 26px; }
+  .crew-stat { font-size: 19px; line-height: 20px; }
+}
+@media (max-width: 360px) {
+  .logo strong { font-size: 22px; }
+  .currency-chip { font-size: 15px; padding: 0 5px; }
+  .currency-chip b { font-size: 16px; }
+  .cash-row strong { font-size: 36px; }
+  .cash-row { height: 39px; }
+  .won { font-size: 21px; }
+  .income-row { font-size: 14px; line-height: 16px; }
+  .income-row b { font-size: 16px; }
+  .income-row small { font-size: 12px; }
+  .district-label { font-size: 13px; line-height: 14px; padding: 2px 5px; }
+  .district-label small { font-size: 12px; }
+  .speech-bubble p { font-size: 16px; }
+  .management-title { height: 29px; min-height: 29px; padding: 1px 8px; }
+  .management-title h1 { font-size: 20px; line-height: 24px; }
+  .count-badge { font-size: 14px; }
+  .panel { padding: 4px 5px 8px; }
+  .crew-card { grid-template-columns: 58px minmax(0,1fr) 89px; gap: 5px; min-height: 73px; padding: 3px; }
+  .crew-card .portrait { width: 58px; height: 63px; }
+  .portrait-level { font-size: 12px; line-height: 14px; }
+  .crew-info h2 { font-size: 18px; line-height: 20px; letter-spacing: -.9px; margin-bottom: 1px; }
+  .crew-stat { font-size: 15px; line-height: 17px; gap: 2px; }
+  .crew-stat small { font-size: 12px; }
+  .crew-stat svg { width: 12px; height: 12px; }
+  .crew-stars { margin-top: 4px; }
+  .crew-card > .buy-button { height: 53px; padding-left: 4px; padding-right: 15px; }
+  .crew-card .buy-button strong { font-size: 19px; line-height: 20px; }
+  .buy-label { font-size: 15px; line-height: 16px; }
+  .buy-plus { font-size: 25px; right: 3px; }
+  .bulk-toggle button { font-size: 16px; padding: 0 7px; }
+  .team-chain { font-size: 12px; }
+  .team-chain b { font-size: 15px; }
+  .shop-tools { min-height: 27px; }
+  .asset-card h2, .district-card h2 { font-size: 17px; line-height: 18px; }
+  .asset-stat { font-size: 15px; line-height: 16px; }
+  .asset-stat small, .asset-buff { font-size: 12px; }
+  .asset-card .buy-button, .district-card .buy-button { font-size: 15px; min-height: 30px; }
+  .asset-card .buy-button strong, .district-card .buy-button strong { font-size: 17px; }
+  .asset-level { font-size: 11px; }
+  .district-multi { font-size: 17px; }
+  .gate-hint { font-size: 12px; }
+  .boss-upgrade h2, .bowl-upgrade h2 { font-size: 23px; line-height: 24px; }
+  .boss-upgrade > div > strong { font-size: 21px; line-height: 22px; }
+  .boss-upgrade .buy-button strong { font-size: 18px; }
+  .mini-label, .bowl-upgrade .mini-label { font-size: 13px; }
+  .power-perks span, .bowl-upgrade .power-perks span { font-size: 11px; }
+  .policy-card b { font-size: 16px; line-height: 17px; }
+  .policy-card small { font-size: 11px; line-height: 13px; }
+  .supply-card b { font-size: 18px; line-height: 19px; }
+  .supply-card small { font-size: 12px; }
+  .relic-card h2 { font-size: 15px; line-height: 16px; }
+  .relic-card small { font-size: 11px; line-height: 13px; }
+  .relic-card .buy-button { font-size: 15px; }
+  .section-label { font-size: 19px; line-height: 20px; }
+  .collection-tile b { font-size: 15px; line-height: 16px; }
+  .collection-tile small { font-size: 12px; }
+  .synergy-card > b { font-size: 15px; }
+  .synergy-card small { font-size: 13px; }
+  .journey-card h2 { font-size: 17px; line-height: 18px; }
+  .journey-card small { font-size: 12px; }
+  .journey-card .buy-button { font-size: 16px; }
+  .prestige-card h2 { font-size: 22px; line-height: 23px; }
+  .prestige-card > div > span { font-size: 21px; }
+  .prestige-card small { font-size: 11px; }
+  .prestige-card .buy-button { font-size: 17px; }
+  .achievement-card h2 { font-size: 17px; line-height: 18px; }
+  .achievement-card small { font-size: 12px; }
+  .achievement-card .buy-button { font-size: 15px; }
+  .touch-income-row .power-quick b { font-size: 17px; line-height: 18px; }
+  #bowl-quick-level { font-size: 12px; line-height: 12px; }
+  .bowl-plus { font-size: 27px; }
+  .mobile-nav { gap: 4px; }
+  .mobile-nav button { font-size: 15px; line-height: 16px; }
+  .next-goal > b { font-size: 14px; line-height: 16px; }
+  .goal-fraction { font-size: 12px; }
+  .next-goal > button { font-size: 14px; line-height: 15px; padding: 0 5px; }
+  .fever-label { font-size: 12px; }
+  .fever-time { font-size: 13px; }
+  .skill-button small { font-size: 11px; line-height: 13px; }
+  .item-burst > b { font-size: 20px; line-height: 21px; }
+  .toast { font-size: 18px; }
+}
+@media (max-height: 650px) {
+  .game-layout { grid-template-rows: minmax(0, 58fr) minmax(0, 42fr); }
+  .cash-row strong { font-size: 35px; }
+  .cash-row { height: 37px; }
+  .income-row { font-size: 13px; line-height: 15px; }
+  .income-row b { font-size: 15px; }
+  .income-row small { font-size: 11px; }
+  .management-title { height: 28px; min-height: 28px; }
+  .management-title h1 { font-size: 20px; line-height: 23px; }
+  .skill-button small { font-size: 11px; line-height: 13px; }
+  .district-label { font-size: 13px; line-height: 14px; }
+  .mobile-nav button { font-size: 15px; line-height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crew-info h2, .crew-card:nth-child(2n) .crew-info h2 { transform: none; }
+}
+
+/* Keep the entire cast's faces clear: controls live along the floor/header. */
+.skills-row {
+  left: auto;
+  right: 9px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: calc(100% - 18px);
+}
+.skills-row .skill-button { flex: 0 0 43px; width: 43px; height: 43px; }
+.skills-row .skill-picture { width: 41px; height: 35px; }
+.skills-row .skill-picture svg { width: 45px; height: 35px; }
+.skills-row .skill-button small { right: -4px; bottom: -4px; max-width: none; font-size: 13px; line-height: 14px; white-space: nowrap; }
+.showtime-banner { left: auto; right: 54px; top: 84px; width: 33px; height: 33px; min-height: 0; }
+.showtime-art { font-size: 22px; }
+.showtime-art i { right: -5px; top: -5px; font-size: 10px; }
+.showtime-art b { left: -4px; bottom: -5px; font-size: 10px; }
+.next-goal { height: 28px; }
+@media (max-width: 360px) {
+  .skills-row { right: 7px; bottom: 34px; gap: 6px; }
+  .skills-row .skill-button { flex-basis: 37px; width: 37px; height: 37px; }
+  .skills-row .skill-picture { width: 35px; height: 31px; }
+  .skills-row .skill-picture svg { width: 39px; height: 31px; }
+  .skills-row .skill-button small { font-size: 11px; line-height: 13px; }
+  .showtime-banner { top: 77px; width: 31px; height: 31px; }
+}
+@media (max-height: 650px) {
+  .skills-row { right: 8px; bottom: 34px; gap: 5px; }
+  .skills-row .skill-button { flex-basis: 33px; width: 33px; height: 33px; }
+  .skills-row .skill-picture { width: 31px; height: 28px; }
+  .skills-row .skill-picture svg { width: 35px; height: 28px; }
+  .skills-row .skill-button small { right: -3px; bottom: -3px; font-size: 10px; line-height: 12px; min-width: 18px; }
+  .showtime-banner { top: 73px; right: 54px; width: 29px; height: 29px; }
+  .showtime-art { font-size: 20px; }
+}

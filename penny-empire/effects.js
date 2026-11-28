@@ -1,4 +1,4 @@
-import {assetArt} from './art.js?v=1.2';
+import {assetArt} from './art.js?v=1.3';
 
 /** Compact feedback for real economy effects. No rewards or timers are owned here. */
 export function createEffects(container) {
