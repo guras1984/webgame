@@ -2,15 +2,15 @@
 const INK = '#302d36';
 const CAST = {
   paper: { color: '#eeb358', skin: '#f5c394', hair: '#644b3e', kind: 'paper' },
-  philosopher: { color: '#51afa4', skin: '#e6b382', hair: '#34323d', kind: 'philosopher' },
+  philosopher: { color: '#51afa4', skin: '#e6b382', hair: '#34323d', kind: 'philosopher', female: true },
   pigeon: { color: '#748fb0', skin: '#a5b4ca', hair: '#65758b', kind: 'pigeon' },
   rapper: { color: '#a47acb', skin: '#bc815d', hair: '#382f39', kind: 'rapper' },
-  programmer: { color: '#75ae71', skin: '#eed0b1', hair: '#303744', kind: 'programmer' },
-  knight: { color: '#b3a69b', skin: '#e6b17f', hair: '#81594b', kind: 'knight' },
+  programmer: { color: '#75ae71', skin: '#eed0b1', hair: '#303744', kind: 'programmer', female: true },
+  knight: { color: '#b3a69b', skin: '#e6b17f', hair: '#a96542', kind: 'knight', female: true },
   chef: { color: '#f2d69e', skin: '#e6a56d', hair: '#55413a', kind: 'chef' },
   wizard: { color: '#9d7bb9', skin: '#f1ccac', hair: '#d8d5cb', kind: 'wizard' },
   broker: { color: '#c5a16d', skin: '#c98d58', hair: '#9f6b48', kind: 'broker' },
-  astronaut: { color: '#d8e5df', skin: '#bc865e', hair: '#6c4937', kind: 'astronaut' },
+  astronaut: { color: '#d8e5df', skin: '#bc865e', hair: '#6c4937', kind: 'astronaut', female: true },
   dragon: { color: '#84ad67', skin: '#86b16f', hair: '#d4dca0', kind: 'dragon' },
   alien: { color: '#dfa2b4', skin: '#d6a6bf', hair: '#af748f', kind: 'alien' },
 };
@@ -21,13 +21,13 @@ export function portraitSvg(id) {
   const base = `fill="${c.skin}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"`;
   let head = `<path d="M15 35c0-14 34-14 34 0v8c0 14-34 14-34 0Z" ${base}/><path d="M17 31c0-15 31-15 31 0l-8-5-6 5-8-6Z" fill="${c.hair}" stroke="${INK}" stroke-width="2"/>`;
   let accessory = '';
-  let face = `<path d="M23 38h1m15 0h1" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"/><path d="M28 46q5 3 9-1" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
-  if (id === 'boss') { head = `<path d="M15 31c0-18 34-18 34 0v13c-1 15-33 15-34 0Z" fill="#e7b27f" stroke="${INK}" stroke-width="2.2"/><path d="m15 34-5-12 9-3-1-8 10 4 5-11 6 11 11-4-1 11 7 2-6 13-9-9-8 4-8-5Z" fill="#4d4037" stroke="${INK}" stroke-width="2.1"/><path d="m14 41 7 14 10 4 13-6 7-13-10 5-8-5-7 5-6-5Z" fill="#72513e" stroke="${INK}" stroke-width="1.7"/>`;face = `<path d="m20 32 8-2m8 0 8 2M24 36h.01M40 36h.01" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/><path d="m28 48 5 2 6-3" fill="none" stroke="${INK}" stroke-width="1.8"/>`; }
+  let face = `<ellipse cx="23" cy="36" rx="5" ry="6" fill="#fff8e1" stroke="${INK}" stroke-width="1.8"/><circle cx="24" cy="37" r="2" fill="${INK}"/><circle cx="41" cy="38" r="2.8" fill="${INK}"/><path d="m31 36 8 8-9 1m-6 6 15-2" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><path d="M31 49v4h5v-5" fill="#fff6d5" stroke="${INK}" stroke-width="1"/>`;
+  if (id === 'boss') { head = `<path d="M13 31c0-18 35-18 37 0l1 14-9 12-20-3-10-12Z" fill="#e7b27f" stroke="${INK}" stroke-width="2.2"/><path d="m15 34-5-12 9-3-1-8 10 4 5-11 6 11 11-4-1 11 7 2-6 13-9-9-8 4-8-5Z" fill="#4d4037" stroke="${INK}" stroke-width="2.1"/><path d="m14 41 7 14 10 4 13-6 7-13-10 5-8-5-7 5-6-5Z" fill="#72513e" stroke="${INK}" stroke-width="1.7"/>`;face = `<ellipse cx="23" cy="35" rx="5" ry="6" fill="#fff5d8" stroke="${INK}" stroke-width="1.8"/><circle cx="24" cy="36" r="2" fill="${INK}"/><circle cx="41" cy="37" r="2.8" fill="${INK}"/><path d="m19 28 10-2m8 3 9 4m-13 1 12 11-14 1m-6 6 16-3" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><rect x="31" y="50" width="5" height="5" fill="#fff5d8" stroke="${INK}" stroke-width="1"/>`; }
   if (id === 'paper') accessory = `<path d="m11 22 9-12 22 2 9 13-18-5Z" fill="#e5bd81" stroke="${INK}" stroke-width="2.2"/><path d="m23 15 12 1m-7 4 15 1" stroke="#aa865b" stroke-width="1.5"/>`;
   if (id === 'philosopher') { accessory = `<path d="M13 25h40l-4 9H17Z" fill="#e4564b" stroke="${INK}" stroke-width="2"/><path d="m23 24 3-8m9 7 1-9m7 9 3-6" stroke="#f1cc78" stroke-width="2.4"/><path d="M27 18q-5-4 0-9m9 8q-5-5 1-9" fill="none" stroke="#b8beb8" stroke-width="1.5"/>`;face = `<path d="m22 39 6-1m10 0 6 1m-17 7h9" stroke="${INK}" fill="none" stroke-width="2" stroke-linecap="round"/>`; }
   if (id === 'pigeon') { head = `<path d="M17 37c-3-18 31-24 32-4 6 4 1 17-9 19-13 4-25-4-23-15Z" ${base}/><path d="m34 41 20-4-14 11Z" fill="#efb75a" stroke="${INK}" stroke-width="2"/>`;face = `<circle cx="32" cy="33" r="4" fill="#fff9df" stroke="${INK}" stroke-width="1.6"/><circle cx="33" cy="33" r="1.7" fill="${INK}"/><path d="m27 25 12 2" stroke="${INK}" stroke-width="2.5"/>`; }
   if (id === 'rapper') accessory = `<path d="M12 38V27c0-20 40-20 40 0v11" fill="none" stroke="${INK}" stroke-width="5"/><path d="M13 30v15m38-15v15" stroke="#cfacdf" stroke-width="8" stroke-linecap="round"/><path d="m19 15 25-3 8 12-39 3Z" fill="#a779c4" stroke="${INK}" stroke-width="2"/>`;
-  if (id === 'programmer') accessory = `<path d="M17 34h13v10H17Zm18 0h13v10H35Zm-5 3h5" fill="#c6e8de" stroke="${INK}" stroke-width="2.2"/><path d="m21 37 5 4m13-4 5 4" stroke="white" stroke-width="2"/>`;
+  if (id === 'programmer') accessory = `<path d="M17 34h13v10H17Zm18 0h13v10H35Zm-5 3h5" fill="#c6e8de" fill-opacity=".2" stroke="${INK}" stroke-width="2.2"/><path d="m21 37 5 4m13-4 5 4" stroke="white" stroke-width="2"/>`;
   if (id === 'knight') { accessory = `<path d="M13 35V24c0-24 38-24 38 0v13l-13-6-5 6-7-6Z" fill="#b4b9b8" stroke="${INK}" stroke-width="2.2"/><path d="M33 9v22m-12-8h23" stroke="#768381" stroke-width="2"/><path d="m15 19 9-4m17 12 7-3" stroke="#be7e57" stroke-width="4"/>`; }
   if (id === 'chef') accessory = `<path d="M15 28v-9c-12-3-4-17 6-12 2-12 19-10 21 0 11-4 19 10 8 14v7Z" fill="#fff8df" stroke="${INK}" stroke-width="2.2"/><path d="M16 22h32m-23-7v7m15-6v6" stroke="#cbc3ab" fill="none" stroke-width="1.5"/>`;
   if (id === 'wizard') accessory = `<path d="m32 2 20 29H10Z" fill="#8e6bb2" stroke="${INK}" stroke-width="2.2"/><path d="m16 24 30-1 8 7H9Z" fill="#c3a3ce" stroke="${INK}" stroke-width="2"/><path d="m31 11 1 4 4 1-4 1-1 4-1-4-4-1 4-1" fill="#f2cf79"/><path d="m17 43 6 15 10-5 9 5 7-15-9 7-8-3-7 3Z" fill="#e5dfd0" stroke="${INK}" stroke-width="2"/>`;
@@ -35,24 +35,41 @@ export function portraitSvg(id) {
   if (id === 'astronaut') accessory = `<circle cx="32" cy="34" r="26" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="32" cy="34" r="25" fill="none" stroke="#e1e8d9" stroke-width="5"/><path d="m15 23 7-7" stroke="white" stroke-width="3.5" stroke-linecap="round"/>`;
   if (id === 'dragon') { head = `<path d="m15 30-2-16 13 9 15-2 11-8-1 20c12 11 1 25-18 25-23 0-28-17-18-28Z" ${base}/><path d="m19 25 2-12 8 12m10-2 7-12 1 16" fill="#e6d98b" stroke="${INK}" stroke-width="2"/>`;face = `<path d="m21 35 7 2m13-2-6 2" stroke="${INK}" stroke-width="2.7" stroke-linecap="round"/><ellipse cx="32" cy="45" rx="14" ry="7" fill="#adc28a"/><path d="M27 43h1m9 0h1m-10 7h9" stroke="${INK}" stroke-width="2"/>`; }
   if (id === 'alien') { head = `<path d="M13 32c-7-27 45-27 38 0-4 23-15 25-19 25S17 53 13 32Z" ${base}/><path d="M24 14 20 5m20 10 4-10" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="20" cy="5" r="3" fill="#f0ce7f" stroke="${INK}"/><circle cx="44" cy="5" r="3" fill="#f0ce7f" stroke="${INK}"/>`;face = `<ellipse cx="23" cy="33" rx="6" ry="8" fill="${INK}" transform="rotate(-24 23 33)"/><ellipse cx="41" cy="33" rx="6" ry="8" fill="${INK}" transform="rotate(24 41 33)"/><path d="m28 48 8-1" fill="none" stroke="${INK}" stroke-width="2"/>`; }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="17" fill="${c.color}33"/><path d="M8 64c0-18 48-18 48 0" fill="${c.color}" stroke="${INK}" stroke-width="2.2"/><path d="m25 56 7 7 8-8" fill="#fff5d8" stroke="${INK}" stroke-width="1.5"/>${head}${face}${accessory}</svg>`;
+  let backHair='';
+  if(c.female){
+    const femaleHeads={
+      philosopher:`<path d="m16 23-8 7 3 31 11-8 6 5 5-6 11 8 10-4-3-31-13-11Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.4"/>`,
+      programmer:`<path d="M10 44V26c2-20 43-20 45 0l-2 23-13 5-4-17-12 15Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.4"/>`,
+      knight:`<path d="m44 28 11 4-4 11 5 5-6 8 4 7-12-2 2-10-4-8Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.1"/>`,
+      astronaut:`<path d="M12 34C2 23 13 10 23 14c6-11 19-8 22 0 14-1 18 14 9 23l-8 19-28-1Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.4"/>`
+    };
+    backHair=femaleHeads[id];
+    head=`<path d="M15 30c1-14 32-14 34 1l1 14-11 11-15-2-11-12Z" ${base}/>`;
+    if(id==='philosopher')head+=`<path d="m14 31 2-11 10-5 17 4 8 14-17-7-8 8-3-9Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.1"/><path d="m21 54 9 9 15-8-8 1-4-5Z" fill="#d38c59" stroke="${INK}" stroke-width="1.7"/>`;
+    if(id==='programmer')head+=`<path d="m12 35 1-16 18-8 21 12 1 14-11-9-18 1-7 12Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.3"/><path d="m37 20 10 4" stroke="#d6bd50" stroke-width="3"/>`;
+    if(id==='knight')head+=`<path d="m15 30 3-13 27-1 5 15-8-5-10 6-7-8Z" fill="${c.hair}" stroke="${INK}" stroke-width="2.1"/>`;
+    if(id==='astronaut')head+=`<path d="m14 33-3-9 7-8 6 3 9-5 10 4 8 9-3 8-10-8-7 4-8-7Z" fill="${c.hair}" stroke="${INK}" stroke-width="2"/>`;
+    face=id==='philosopher'?`<path d="m20 36 9 3m8-1 8-4m-13 4 6 8-9-1m-6 7 16-3" fill="none" stroke="${INK}" stroke-width="2.2"/>`:id==='programmer'?`<circle cx="23" cy="38" r="2.1" fill="${INK}"/><circle cx="40" cy="39" r="3" fill="${INK}"/><path d="m30 40 6 7-7 1m-5 5 16-2" fill="none" stroke="${INK}" stroke-width="1.9"/>`:id==='knight'?`<ellipse cx="23" cy="37" rx="6" ry="4" fill="#fff4d8" stroke="${INK}" stroke-width="1.8"/><circle cx="24" cy="37" r="2" fill="${INK}"/><path d="m36 36 8-2m-12 5 6 7-8-1m-7 7 17-1m-23-17 13-5" fill="none" stroke="${INK}" stroke-width="2.1"/><path d="M31 50v4h5v-4" fill="#fff2cf" stroke="${INK}"/>`:`<ellipse cx="23" cy="38" rx="4" ry="6" fill="#fff5d8" stroke="${INK}" stroke-width="1.7"/><circle cx="24" cy="39" r="2" fill="${INK}"/><path d="m36 38 8 2m-13 1 7 7-9 1m-4 5 15-3" fill="none" stroke="${INK}" stroke-width="2"/><path d="m20 46 1 0m23 0 1 0" stroke="#875842" stroke-width="2"/>`;
+  }
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="12" fill="${c.color}33"/><path d="M8 64c0-18 48-18 48 0" fill="${c.color}" stroke="${INK}" stroke-width="2.2"/><path d="m25 56 7 7 8-8" fill="#fff5d8" stroke="${INK}" stroke-width="1.5"/>${backHair}${head}${face}${accessory}</svg>`;
+  return svg.replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${Math.max(1.5,Number(n)*1.18).toFixed(2)}"`);
 }
 
 export function createScene(canvas, options = {}) {
   const ctx = canvas.getContext('2d', { alpha: false });
-  if (!ctx) return { setState() {}, burst() {}, celebrateHire() {}, destroy() {} };
+  if (!ctx) return { setState() {}, burst() {}, celebrateHire() {}, playEffect() {}, destroy() {} };
   let width = 700, height = 420, worldWidth = 700, dpr = 1;
   let disposed = false, frame = 0, clock = 0, previous = performance.now(), tappedAt = -10;
-  let state = { district: 0, workers: {}, powerLevel: 0, wealth: 0, boosted: false, combo: 0, reducedMotion: !!options.reducedMotion };
+  let state = { district: 0, workers: {}, powerLevel: 0, wealth: 0, boosted: false, fever: false, combo: 0, relics: [], effects: {}, reducedMotion: !!options.reducedMotion };
   let particles = [], hits = [], bonus = null, nextBonus = 26, flights = [], criticalUntil = 0, bowlUntil = 0;
   let lastHire = null, initialized = false;
-  const hires = new Map(), actorPositions = new Map(), emissionTimes = new Map();
+  const hires = new Map(), actorPositions = new Map(), emissionTimes = new Map(), effectTimes = new Map();
   let randomSeed = 571029;
   const random = () => { randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0; return randomSeed / 4294967296; };
   const stars = Array.from({ length: 60 }, () => ({ x: random(), y: random() * .52, size: .8 + random() * 1.1 }));
   const workers = Object.keys(CAST);
   const TAU = Math.PI * 2;
-  const color = (fill, stroke = INK, sw = 2.2) => { ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
+  const color = (fill, stroke = INK, sw = 2.2) => { ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = sw*(stroke===INK?1.18:1); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
   function path(points, fill, stroke = INK, sw = 2.2, close = true) { color(fill, stroke, sw); ctx.beginPath(); points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); if(close)ctx.closePath(); if(fill)ctx.fill(); if(stroke)ctx.stroke(); }
   function line(points, stroke = INK, sw = 2.2) { path(points,null,stroke,sw,false); }
   function ellipse(x,y,rx,ry,fill,stroke = INK,sw = 2.2) { color(fill,stroke,sw);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);if(fill)ctx.fill();if(stroke)ctx.stroke(); }
@@ -182,11 +199,27 @@ export function createScene(canvas, options = {}) {
     }
   }
 
+  function femaleHair(kind,back=false) {
+    const hair=CAST[kind].hair;
+    if(back){
+      if(kind==='philosopher')path([[-26,-125],[-38,-109],[-37,-69],[-28,-54],[-18,-67],[-8,-59],[3,-65],[20,-54],[37,-65],[33,-114],[12,-131]],hair,INK,2.6);
+      if(kind==='programmer')path([[-30,-119],[-36,-98],[-31,-63],[-20,-70],[-14,-58],[27,-66],[35,-98],[25,-121]],hair,INK,2.8);
+      if(kind==='knight'){path([[25,-106],[38,-99],[31,-87],[40,-81],[32,-70],[38,-61],[24,-54],[27,-69],[20,-78],[28,-90]],hair,INK,2.4);line([[27,-88],[34,-83],[27,-77],[33,-71],[28,-64]],'#d59658',2.2);}
+      if(kind==='astronaut'){for(const [x,y,r]of[[-26,-112,13],[-13,-123,13],[3,-124,12],[20,-117,14],[29,-101,12],[27,-80,12],[-28,-83,13],[-23,-67,10]])circle(x,y,r,hair,INK,2.3);}
+      return;
+    }
+    if(kind==='philosopher')path([[-29,-101],[-26,-122],[-12,-132],[13,-126],[29,-106],[14,-112],[2,-105],[-5,-119],[-15,-109],[-18,-97]],hair,INK,2.7);
+    if(kind==='programmer'){path([[-30,-104],[-27,-126],[-7,-134],[17,-126],[29,-104],[11,-116],[-14,-113],[-22,-94]],hair,INK,2.8);line([[14,-120],[25,-116]],'#dfbb4f',4);}
+    if(kind==='knight')path([[-27,-105],[-20,-126],[21,-123],[30,-105],[13,-112],[3,-105],[-6,-118],[-19,-108]],hair,INK,2.6);
+    if(kind==='astronaut'){path([[-27,-103],[-29,-116],[-16,-126],[-5,-120],[5,-128],[23,-120],[31,-104],[17,-112],[7,-108],[-2,-117],[-13,-107]],hair,INK,2.5);circle(-16,-120,7,hair,INK,1.4);circle(10,-123,6,hair,INK,1.4);}
+  }
+
   function person(x,y,s=1,kind='paper',seed=0,main=false) {
     const c=CAST[kind]||CAST.paper;
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
-    const working=state.reducedMotion?0:Math.sin(clock*(kind==='rapper'?6.5:3.2)+seed);
-    const bob=state.reducedMotion?0:kind==='astronaut'?-Math.abs(working)*8:kind==='rapper'?-Math.abs(working)*4:working*1.6;
+    const tempo=state.fever?1.65:1,freq=kind==='rapper'?6.5:2.05+(seed%7)*.47;
+    const working=state.reducedMotion?0:Math.sin(clock*freq*tempo+seed*1.83);
+    const bob=state.reducedMotion?0:kind==='astronaut'?-Math.abs(working)*8:kind==='rapper'?-Math.abs(working)*(state.fever?8:4):working*(state.fever?4.8:1.6);
     ellipse(0,1,main?39:27,7,'#45534b35',null);
     ctx.translate(0,bob);if(!main)ctx.rotate(working*(kind==='rapper'?.055:.018));
     if(kind==='pigeon'){pigeon(0,0,1,true);ctx.restore();return;}
@@ -211,35 +244,41 @@ export function createScene(canvas, options = {}) {
     else if(kind==='chef'){path([[-17,-64],[18,-64],[22,-25],[-22,-25]],'#f4ead2',INK,1.8);for(let yy=-56;yy<-28;yy+=12)circle(0,yy,2,'#6d6660',null);}
     else if(kind==='wizard'){line([[35,-40],[38,-111]],'#806744',5);circle(38,-110,8,'#edc97d',INK,1.6);}
     else if(kind==='astronaut'){rect(-20,-63,40,40,7,'#e9e8d4',INK,2);rect(-12,-54,24,18,2,'#9ab6b0',INK,1.4);circle(6,-46,3,'#d77d64',null);}
+    if(c.female&&kind==='philosopher'){path([[-21,-66],[-9,-59],[7,-66],[25,-59],[9,-48],[-16,-48]],'#d19265',INK,2.1);path([[-11,-48],[-10,-27],[-21,-32],[-19,-50]],'#d19265',INK,1.6);}
+    if(c.female&&kind==='programmer'){path([[-20,-65],[-7,-55],[10,-64],[20,-55],[10,-45],[-10,-46]],'#d5d8b7',INK,1.9);line([[-6,-50],[-6,-39]],'#477c56',2);line([[8,-51],[8,-40]],'#477c56',2);}
+    if(c.female&&kind==='knight'){path([[-22,-63],[-9,-52],[11,-63],[24,-48],[17,-27],[-17,-26],[-27,-45]],'#a8b1a7',INK,2.8);path([[-5,-55],[4,-55],[6,-33],[-7,-33]],'#c3c8b7',INK,1.7);rect(-32,-63,18,16,3,'#a5aaa1',INK,2.5);rect(15,-62,19,17,3,'#a5aaa1',INK,2.5);}
     if(kind==='alien'){
       path([[-25,-98],[-12,-121],[14,-121],[27,-98],[14,-66],[0,-62],[-14,-66]],c.skin,INK,2.7);
       ellipse(-10,-91,6,10,INK,null);ellipse(10,-91,6,10,INK,null);line([[-5,-75],[5,-76]],INK,2);
       line([[-12,-117],[-18,-132]],INK,2);circle(-19,-134,4,'#e9c46d',INK,1.6);line([[13,-117],[18,-132]],INK,2);circle(19,-134,4,'#e9c46d',INK,1.6);
     }else{
       const skin=main?'#e7b27f':c.skin;
-      circle(-26,-88,7,skin,INK,2);circle(25,-88,7,skin,INK,2);
-      rect(-26,-121,52,58,22,skin,INK,2.7);
+      if(c.female)femaleHair(kind,true);
+      circle(-28,-88,8,skin,INK,2.4);circle(27,-85,6,skin,INK,2.2);
+      path([[-27,-112],[-19,-125],[16,-124],[28,-109],[29,-83],[17,-65],[-9,-62],[-29,-77]],skin,INK,3);
       if(main){
         path([[-26,-101],[-32,-115],[-22,-118],[-24,-131],[-11,-126],[-5,-137],[4,-127],[17,-132],[17,-122],[29,-120],[26,-100],[15,-109],[8,-104],[-2,-112],[-14,-105]],'#4d4037',INK,2.4);
         path([[-25,-89],[-20,-73],[-9,-62],[0,-67],[10,-63],[24,-78],[27,-92],[15,-85],[8,-91],[0,-86],[-11,-91],[-17,-84]],'#72513e',INK,1.8);
         ellipse(-11,-83,5,2,'#b67957',null);ellipse(14,-83,5,2,'#b67957',null);
         if(state.powerLevel>=25){path([[-25,-122],[-30,-143],[-14,-135],[-1,-151],[11,-135],[28,-144],[25,-121]],'#f3cc62',INK,2.5);circle(0,-133,4,'#dc7560',INK,1.2);}
         else if(state.powerLevel>=8){path([[-29,-121],[-17,-139],[15,-137],[27,-121]],'#d29262',INK,2.3);rect(-30,-122,65,8,3,'#d9a375',INK,2);text('CEO',0,-130,9,INK);}
-      }else{
+      }else if(c.female){femaleHair(kind,false);}else{
         path([[-26,-103],[-28,-118],[-14,-129],[5,-125],[20,-129],[28,-111],[23,-103],[15,-113],[7,-109],[0,-115],[-13,-107]],c.hair,INK,2.2);
       }
       const blink=!state.reducedMotion&&Math.sin(clock*.7+seed)>.994;
-      if(kind==='philosopher'){line([[-17,-98],[-7,-96]],INK,2.4);line([[7,-96],[17,-98]],INK,2.4);}
+      if(kind==='philosopher'){line([[-20,-100],[-5,-94]],INK,2.7);circle(12,-98,3.3,INK,null);line([[5,-106],[18,-110]],INK,2.8);}
       else if(blink){line([[-16,-97],[-8,-97]],INK,2.2);line([[8,-97],[16,-97]],INK,2.2);}
-      else if(main&&clock<criticalUntil){text('✦',-11,-97,13,'#f4c44d');text('✦',11,-97,13,'#f4c44d');}
-      else{circle(-11,-97,main?2.8:2.3,INK,null);circle(11,-97,main?2.8:2.3,INK,null);}
-      path([[-3,-94],[-7,-85],[1,-84]],null,'#aa7654',1.4,false);
+      else if(main&&(clock<criticalUntil||state.fever)){text('✦',-11,-97,15,'#f4c44d');text('✦',12,-94,12,'#efae3f');}
+      else if(kind==='knight'){ellipse(-12,-98,7,5,'#fff0cf',INK,1.9);circle(-10,-98,2.7,INK,null);line([[5,-97],[19,-101]],INK,2.8);}
+      else if(kind==='astronaut'){ellipse(-12,-98,5,8,'#f6e9d0',INK,1.9);circle(-10,-96,2.8,INK,null);line([[5,-96],[18,-92]],INK,3);line([[-20,-109],[-7,-112]],INK,2.7);}
+      else{ellipse(-12,-99,6,8,'#fff1d6',INK,1.9);circle(-10,-97,2.8,INK,null);circle(12,-95,3.2,INK,null);}
+      path([[-1,-99],[13,-84],[-1,-82]],skin,INK,2.1,false);
       if(main){
         const happy=clock-tappedAt<.5;
-        if(happy){ellipse(1,-78,11,7,'#f5ead1',INK,1.6);line([[-7,-77],[7,-77]],'#d5b795',1);}
+        if(happy||state.fever){ellipse(1,-75,12,8,'#f5ead1',INK,1.8);rect(-2,-80,5,7,0,'#615040',null);line([[-8,-72],[9,-72]],'#d5b795',1);}
         else line([[-6,-78],[2,-75],[9,-79]],'#2d2b31',1.8);
         line([[-18,-104],[-7,-106]],'#4d4037',2.1);line([[7,-106],[18,-103]],'#4d4037',2.1);
-      }else line([[-6,-76],[6,-77]],INK,1.6);
+      }else {line([[-8,-74],[10,-77]],INK,2);if(kind==='knight'||kind==='paper'){rect(0,-76,6,6,0,'#fff0ce',INK,1.2);}if(kind==='astronaut'){circle(-17,-85,1.6,'#81523e',null);circle(18,-82,1.6,'#81523e',null);}}
       // Each worker gets a silhouette readable at phone scale.
       if(kind==='paper'){
         path([[-32,-120],[-19,-145],[16,-142],[30,-122],[1,-129]],'#cfaa78',INK,2.4);line([[-12,-139],[9,-136]],'#9b7f57',1.5);
@@ -247,7 +286,7 @@ export function createScene(canvas, options = {}) {
       }
       if(kind==='philosopher'){cup(0,-127,1.15);line([[-8,-155],[-5,-164]],'#b9c5ad',1.6);line([[6,-156],[10,-167]],'#b9c5ad',1.6);}
       if(kind==='rapper'){line([[-31,-96],[-31,-115],[-17,-135],[15,-135],[31,-115],[31,-96]],'#473c54',6);rect(-35,-109,10,25,4,'#b393d1',INK,1.8);rect(25,-109,10,25,4,'#b393d1',INK,1.8);}
-      if(kind==='programmer'){rect(-23,-104,19,15,3,'#c2ded0',INK,2);rect(4,-104,19,15,3,'#c2ded0',INK,2);line([[-4,-100],[4,-100]],INK,2);line([[-18,-101],[-12,-94]],'#edf5d9',2.3);line([[9,-101],[15,-94]],'#edf5d9',2.3);}
+      if(kind==='programmer'){rect(-25,-108,22,20,3,'#c2ded033',INK,2.6);rect(4,-105,22,18,3,'#c2ded033',INK,2.6);line([[-3,-101],[4,-100]],INK,2.4);line([[-19,-103],[-13,-95]],'#edf5d9',2.5);line([[10,-101],[16,-94]],'#edf5d9',2.5);}
       if(kind==='knight'){path([[-30,-103],[-29,-121],[-15,-139],[16,-139],[30,-122],[30,-104],[10,-112],[0,-102],[-12,-112]],'#aab4b0',INK,2.5);line([[0,-137],[0,-110]],'#71817c',2);line([[-20,-123],[-9,-127]],'#b67653',4);}
       if(kind==='chef'){path([[-29,-119],[-28,-137],[-39,-141],[-33,-158],[-19,-156],[-16,-167],[1,-170],[17,-162],[30,-163],[39,-151],[31,-137],[29,-119]],'#f8f0db',INK,2.4);line([[-27,-130],[28,-130]],'#d0c8ac',2);}
       if(kind==='wizard'){path([[-32,-117],[0,-165],[31,-117]],'#8d6aaf',INK,2.4);rect(-37,-121,75,9,4,'#b997ca',INK,2.2);path([[0,-147],[3,-139],[10,-138],[4,-133],[5,-125],[0,-129],[-6,-125],[-5,-133],[-11,-138],[-3,-139]],'#f0cd75',INK,1);path([[-25,-85],[-18,-61],[0,-49],[18,-61],[25,-85],[10,-76],[0,-80],[-10,-76]],'#dfdcca',INK,1.8);}

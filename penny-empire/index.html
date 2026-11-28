@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27685c"><meta name="description" content="통장 잔고 0원, 야망은 세계 1위. 이상한 동료들과 길거리에서 달까지, 한푼제국을 세워 보세요."><title>한푼제국 · 거지왕 키우기</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./arcade.css?v=1.1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27685c"><meta name="description" content="통장 잔고 0원, 야망은 세계 1위. 이상한 동료들과 길거리에서 달까지, 한푼제국을 세워 보세요."><title>한푼제국 · 거지왕 키우기</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./arcade.css?v=1.2">
+<link rel="stylesheet" href="./fever.css?v=1.2"><link rel="stylesheet" href="./bowl.css?v=1.2">
 </head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -34,11 +35,10 @@
         <div class="scene-top"><button class="district-label" id="district-quick"><span class="map-pin">●</span><span id="district-name">월세 없는 골목</span><small id="district-multiplier">×1</small></button><button class="day-label" id="daily-gift" aria-label="출석 선물 받기"><svg><use href="#i-gift"/></svg><span>출석 선물</span></button></div>
         <div class="speech-bubble" id="speech" role="status"><span id="speaker">나사장</span><p id="dialogue">통장 잔고는 0원.<br>근데 명함은 이미 회장입니다.</p><i></i></div>
         <canvas id="street" tabindex="0" role="button" aria-label="구걸 화면. 화면을 터치하거나 Enter를 눌러 돈을 모으세요"></canvas>
-        <div class="touch-guide" aria-hidden="true"><span>☝</span><b>화면을 톡톡!</b><small>사장님도 거리도 터치하면 돈이 됩니다</small></div>
         <div class="scene-bottom"><span id="street-status">자본금은 없고 자신감은 있습니다.</span><span id="worker-scene-count">식구 0명</span></div>
         <div class="combo-label" id="combo-label" hidden>COMBO <b id="combo-number">0</b></div>
       </div>
-      <div class="touch-income-row"><span id="tap-value">화면 터치 +10원</span><button id="power-quick" class="power-quick"><svg><use href="#i-bolt"/></svg><span>구걸력 강화</span><b id="power-quick-cost">40원</b></button></div>
+      <div class="touch-income-row"><span id="tap-value" hidden>+10원</span><button id="power-quick" class="power-quick"><span id="bowl-quick-art" aria-hidden="true"></span><span id="bowl-quick-level">Lv.1</span><b id="power-quick-cost">40원</b><i class="bowl-plus" aria-hidden="true">+</i></button></div>
       <div class="skills-row" id="skills"></div>
       <div class="next-goal" id="next-goal"></div>
       <button class="showtime-banner" id="showtime" aria-label="동전 줍기 쇼타임"><span class="showtime-art">₩<i>₩</i><b>₩</b></span><span><strong>하늘에서 돈이 내린다면?</strong><small id="showtime-description">15초 동전 줍기 · 영수증은 피하세요!</small></span><span class="showtime-status" id="showtime-status">도전</span></button>
@@ -46,14 +46,14 @@
     </section>
     <section class="manage-column" id="management" aria-label="제국 경영">
       <div class="management-title"><div><span class="eyebrow">돈보다 귀한 건… 아니, 일단 돈.</span><h1 id="panel-title">수상한 인재 채용</h1></div><div class="management-title-actions"><span class="count-badge" id="panel-count">0 / 12</span><button class="icon-button drawer-close" id="management-close" aria-label="경영 메뉴 닫기"><svg><use href="#i-close"/></svg></button></div></div>
-      <nav class="main-tabs" aria-label="경영 메뉴"><button data-tab="workers" class="active">알바 고용</button><button data-tab="assets">자산</button><button data-tab="power">능력</button><button data-tab="town">동네</button><button data-tab="collection">도감</button></nav>
+      <nav class="main-tabs" aria-label="경영 메뉴"><button data-tab="workers" class="active">알바 고용</button><button data-tab="assets">자산</button><button data-tab="power">그릇</button><button data-tab="town">동네</button><button data-tab="collection">도감</button></nav>
       <div id="panel" class="panel"></div>
     </section>
   </main>
   <button class="drawer-scrim" id="drawer-scrim" aria-label="경영 메뉴 닫고 구걸 화면으로"></button>
-  <nav class="mobile-nav" aria-label="모바일 메뉴"><button data-tab="workers" class="active"><svg><use href="#i-people"/></svg><span>알바</span></button><button data-tab="assets"><svg><use href="#i-home"/></svg><span>자산</span></button><button data-tab="power"><svg><use href="#i-bolt"/></svg><span>능력</span></button><button data-tab="town"><svg><use href="#i-map"/></svg><span>동네</span></button><button data-tab="collection"><svg><use href="#i-book"/></svg><span>도감</span><i id="quest-dot" hidden></i></button></nav>
+  <nav class="mobile-nav" aria-label="모바일 메뉴"><button data-tab="workers" class="active"><svg><use href="#i-people"/></svg><span>알바</span></button><button data-tab="assets"><svg><use href="#i-home"/></svg><span>자산</span></button><button data-tab="power"><svg><use href="#i-bolt"/></svg><span>그릇</span></button><button data-tab="town"><svg><use href="#i-map"/></svg><span>동네</span></button><button data-tab="collection"><svg><use href="#i-book"/></svg><span>도감</span><i id="quest-dot" hidden></i></button></nav>
 </div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <dialog id="modal"><div class="dialog-top"><span id="modal-label">회장실 긴급 공지</span><button class="icon-button" id="modal-close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div><div id="modal-content"></div></dialog>
-<noscript>한푼제국을 플레이하려면 JavaScript를 켜 주세요.</noscript><script type="module" src="./app.js?v=1.1"></script>
+<noscript>한푼제국을 플레이하려면 JavaScript를 켜 주세요.</noscript><script type="module" src="./app.js?v=1.2"></script>
 </body></html>

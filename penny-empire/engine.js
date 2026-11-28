@@ -4,6 +4,11 @@ export const OFFLINE_CAP = 12 * 3600;
 export const OFFLINE_FACTOR = .8;
 export const PRESTIGE_TARGET = 100000000000;
 export const SHOWTIME_DURATION = 15;
+export const FEVER_DURATION = 20;
+export const FEVER_MULTIPLIER = 3;
+export const FEVER_TAPS = 60;
+export const FEVER_TAP_INTERVAL = 80;
+const FEVER_CHARGE_PER_TAP = 100 / FEVER_TAPS;
 const LIMIT = 1e100, MAX_WORKER_LEVEL = 500, MAX_POWER_LEVEL = 500;
 const define = values => Object.freeze(values.map(Object.freeze));
 
@@ -50,7 +55,7 @@ export const POLICIES = define([
 export const SKILLS = define([
   {id:'speech',name:'눈물의 사업설명회',description:'30초 동안 클릭 수익 ×3',duration:30,cooldown:90,unlockDistrict:0},
   {id:'rush',name:'전 직원 야근 아닌 자율출근',description:'20초 동안 자동 수익 ×2',duration:20,cooldown:90,unlockDistrict:0},
-  {id:'shower',name:'회장님 비상금',description:'자동 수익 20초분 또는 클릭 12번분 중 큰 금액 즉시 획득',duration:0,cooldown:180,unlockDistrict:0},
+  {id:'shower',name:'회장님 비상금',description:'기본 자동 수익 20초분 또는 기본 클릭 12번분 중 큰 금액 즉시 획득. 피버·스킬 배수 제외.',duration:0,cooldown:180,unlockDistrict:0},
 ]);
 export const RELICS = define([
   {id:'goldcan',name:'황금 깡통',cost:1,effect:'production',description:'전체 자동 수익 영구 ×1.25'},
@@ -66,7 +71,7 @@ export const JOURNEYS = define([
   {id:'moontrip',name:'달나라 임장',duration:600,incomeSeconds:750,cash:200000,caps:4,unlockDistrict:3,description:'토끼 건물주와 우주 임대차 협상을 합니다.'},
 ]);
 export const CAP_OFFERS = define([
-  {id:'snack',name:'유통기한 아슬아슬 도시락',cost:3,description:'자동 수익 60초분 또는 클릭 30번분 중 큰 금액을 받습니다. 최소 400원.'},
+  {id:'snack',name:'유통기한 아슬아슬 도시락',cost:3,description:'기본 자동 수익 60초분 또는 기본 클릭 30번분 중 큰 금액을 받습니다. 최소 400원. 피버·스킬 배수 제외.'},
   {id:'overtime',name:'수상한 에너지 음료',cost:6,description:'세 가지 사장님 스킬의 재사용 대기를 즉시 끝냅니다. 이미 켠 효과의 시간은 늘어나지 않습니다.'},
 ]);
 export const SYNERGIES = define([
@@ -82,7 +87,7 @@ export const ACHIEVEMENTS = define([
   {id:'firsthire',name:'인사팀 출범',description:'첫 알바 고용',type:'workers',target:1,reward:{cash:100,caps:1}},
   {id:'staff3',name:'일단 조직도는 있음',description:'서로 다른 알바 3명 고용',type:'workers',target:3,reward:{cash:600,caps:2}},
   {id:'level10',name:'경력직 박스 장인',description:'알바 한 명 10레벨',type:'maxLevel',target:10,reward:{cash:800,caps:2}},
-  {id:'power10',name:'구걸에도 기술이 있다',description:'사장님 능력 10레벨',type:'power',target:10,reward:{cash:1000,caps:2}},
+  {id:'power10',name:'그릇에도 품격',description:'그릇 10레벨',type:'power',target:10,reward:{cash:1000,caps:2}},
   {id:'cash5k',name:'소기업의 냄새',description:'누적 5천 원 벌기',type:'earned',target:5000,reward:{cash:500,caps:1}},
   {id:'firstproperty',name:'움직이는 건물주',description:'첫 부동산 매입',type:'propertyBought',target:1,reward:{cash:1000,caps:3}},
   {id:'firstsale',name:'이것이 시세 차익',description:'부동산 한 번 매각',type:'propertySold',target:1,reward:{cash:1800,caps:3}},
@@ -115,6 +120,7 @@ export function createState(now=Date.now()) {
     district:0,unlockedDistricts:['alley'],discoveredWorkers:[],discoveredDistricts:['alley'],policy:'balanced',relics:[],achievements:[],stories:[],
     totalEarned:0,runEarned:0,totalTaps:0,prestigeCount:0,propertyBought:0,propertySold:0,journeyCount:0,
     combo:0,comboLastAt:0,boostUntil:0,boostReadyAt:0,speechUntil:0,speechReadyAt:0,showerReadyAt:0,
+    feverCharge:0,feverUntil:0,feverLastTapAt:null,
     journey:null,showtime:null,showtimeReadyAt:0,showtimeBest:0,createdAt:now,lastSavedAt:now,
     records:{workers:0,maxLevel:0,power:1,district:0,businesses:0},inventory:{},entitlements:[],dailyClaimDay:'',dailyStreak:0,
     settings:{sound:false,haptics:true,reducedMotion:false}};
@@ -155,6 +161,11 @@ export function loadState(raw,now=Date.now()) {
   for(const [k,max] of [['boostUntil',20000],['boostReadyAt',90000],['speechUntil',30000],['speechReadyAt',90000],['showerReadyAt',180000],['showtimeReadyAt',180000]])state[k]=Math.min(time(input[k]),anchor+max);
   // Combos are a live input rhythm, never an offline or import bonus.
   state.combo=0;state.comboLastAt=0;
+  // Fever is a live-play burst: a reload/background return ends it rather than
+  // replaying the same saved burst or granting its multiplier while closed.
+  // A partial gauge is safe to retain; a full imported gauge never self-fires.
+  state.feverCharge=number(input.feverCharge,0,100-FEVER_CHARGE_PER_TAP);
+  state.feverUntil=0;state.feverLastTapAt=null;
   if(input.settings&&typeof input.settings==='object')for(const k of Object.keys(state.settings))if(typeof input.settings[k]==='boolean')state.settings[k]=input.settings[k];
   if(input.records&&typeof input.records==='object')for(const k of Object.keys(state.records))state.records[k]=integer(input.records[k],state.records[k],1e9);
   recordProgress(state);
@@ -189,9 +200,14 @@ function baseRate(state){return WORKERS.reduce((sum,w)=>sum+workerRate(state,w.i
 function baseTap(state){return 10*1.19**(state.powerLevel-1)*policy(state).tap*(1+state.totalFame*.25)*(owns(state,'businesscard')?1.5:1)*DISTRICTS[state.district].multiplier;}
 export function stats(state,now=Date.now()){
   const rate=baseRate(state),liveCombo=now-state.comboLastAt<=1800?state.combo:0;
+  const feverRemaining=Math.max(0,Math.min(FEVER_DURATION,((state.feverUntil||0)-now)/1000));
+  const feverMultiplier=feverRemaining>0?FEVER_MULTIPLIER:1;
+  const temporaryProductionMultiplier=(state.boostUntil>now?2:1)*feverMultiplier;
+  const temporaryTapMultiplier=(state.speechUntil>now?3:1)*feverMultiplier;
   const propertyTotal=PROPERTIES.reduce((sum,p)=>sum+propertyValue(state,p.id,now),0);
   const businessTotal=BUSINESSES.reduce((sum,b)=>sum+b.cost*(1.85**state.businesses[b.id]-1)/.85,0);
-  return {rate:rate*(state.boostUntil>now?2:1),baseRate:rate,tapValue:baseTap(state)*(1+liveCombo*.01)*(state.speechUntil>now?3:1),multiplier:multiplier(state),prestigeGain:Math.floor(Math.sqrt(state.runEarned/PRESTIGE_TARGET)),
+  return {rate:rate*temporaryProductionMultiplier,baseRate:rate,tapValue:baseTap(state)*(1+liveCombo*.01)*temporaryTapMultiplier,multiplier:multiplier(state),prestigeGain:Math.floor(Math.sqrt(state.runEarned/PRESTIGE_TARGET)),
+    feverCharge:feverRemaining>0?100:number(state.feverCharge,0,100-FEVER_CHARGE_PER_TAP),feverRemaining,feverMultiplier,temporaryProductionMultiplier,temporaryTapMultiplier,
     combo:liveCombo,critChance:.05,critMultiplier:3,boostRemaining:Math.max(0,(state.boostUntil-now)/1000),boostCooldown:Math.max(0,(state.boostReadyAt-now)/1000),speechRemaining:Math.max(0,(state.speechUntil-now)/1000),
     skillCooldowns:{speech:Math.max(0,(state.speechReadyAt-now)/1000),rush:Math.max(0,(state.boostReadyAt-now)/1000),shower:Math.max(0,(state.showerReadyAt-now)/1000)},
     totalWorkerLevels:Object.values(state.workers).reduce((s,n)=>s+n,0),uniqueWorkers:count(state.workers),netWorth:state.cash+propertyTotal+businessTotal,propertyValue:propertyTotal,
@@ -199,9 +215,30 @@ export function stats(state,now=Date.now()){
     rank:state.district===3?'은하계 구걸회장':state.district===2?'강남 건너편 회장':state.district===1?'시장 명예사장':count(state.workers)>=3?'골목 벤처대표':'예비 재벌',dailyAvailable:!state.dailyClaimDay||kstDay(now)>state.dailyClaimDay,
     districtAvailable:state.district<3&&state.totalEarned>=DISTRICTS[state.district+1].threshold&&state.cash>=DISTRICTS[state.district+1].cost};
 }
-function integratedIncome(state,seconds,endTime){const boosted=Math.max(0,Math.min(seconds,(state.boostUntil-(endTime-seconds*1000))/1000));return baseRate(state)*(seconds+boosted);}
-export function tick(state,seconds,now=Date.now()) {const elapsed=number(seconds,0,OFFLINE_CAP);const earned=gain(state,integratedIncome(state,elapsed,time(now,Date.now())));state.lastSavedAt=time(now,Date.now());if(now-state.comboLastAt>1800)state.combo=0;return {earned,journeyReady:!!state.journey&&state.journey.endsAt<=now};}
-export function tap(state,now=Date.now(),rng=Math.random){now=time(now,Date.now());state.combo=now-state.comboLastAt<=1800?Math.min(50,state.combo+1):1;state.comboLastAt=now;state.totalTaps=Math.min(1e12,state.totalTaps+1);const roll=number(rng(),1,1);const critical=roll<.05;const amount=gain(state,stats(state,now).tapValue*(critical?3:1));return {amount,critical,combo:state.combo};}
+function integratedIncome(state,seconds,endTime){
+  const start=endTime-seconds*1000;
+  const boosted=Math.max(0,Math.min(seconds,(state.boostUntil-start)/1000));
+  const fever=Math.max(0,Math.min(seconds,((state.feverUntil||0)-start)/1000));
+  // x2 rush and x3 fever multiply to x6 only for their actual overlap.
+  // Both timers were activated before this settled interval began.
+  return baseRate(state)*(seconds+boosted+(FEVER_MULTIPLIER-1)*fever+(FEVER_MULTIPLIER-1)*Math.min(boosted,fever));
+}
+function expireFever(state,now){if(state.feverUntil>0&&state.feverUntil<=now){state.feverUntil=0;state.feverCharge=0;}}
+export function tick(state,seconds,now=Date.now()) {now=time(now,Date.now());const elapsed=number(seconds,0,OFFLINE_CAP);const earned=gain(state,integratedIncome(state,elapsed,now));state.lastSavedAt=now;if(now-state.comboLastAt>1800)state.combo=0;expireFever(state,now);return {earned,journeyReady:!!state.journey&&state.journey.endsAt<=now};}
+export function tap(state,now=Date.now(),rng=Math.random){
+  now=time(now,Date.now());expireFever(state,now);
+  state.combo=now-state.comboLastAt<=1800?Math.min(50,state.combo+1):1;state.comboLastAt=now;state.totalTaps=Math.min(1e12,state.totalTaps+1);
+  let feverStarted=false;
+  const lastFeverTap=typeof state.feverLastTapAt==='number'?state.feverLastTapAt:-Infinity;
+  if(!(state.feverUntil>now)&&now-lastFeverTap>=FEVER_TAP_INTERVAL){
+    state.feverLastTapAt=now;
+    state.feverCharge=number(state.feverCharge)+FEVER_CHARGE_PER_TAP;
+    if(state.feverCharge>=100-1e-7){state.feverCharge=0;state.feverUntil=now+FEVER_DURATION*1000;feverStarted=true;}
+  }
+  const roll=number(rng(),1,1),critical=roll<.05;
+  const amount=gain(state,stats(state,now).tapValue*(critical?3:1));
+  return {amount,critical,combo:state.combo,feverStarted};
+}
 export function powerCost(state){return state.powerLevel>=MAX_POWER_LEVEL?Infinity:Math.ceil(40*1.22**(state.powerLevel-1));}
 export function upgradePower(state){const price=powerCost(state);if(state.cash<price)return false;state.cash-=price;state.powerLevel++;recordProgress(state);return true;}
 export function workerQuote(state,id,qty=1){const w=WORKERS.find(w=>w.id===id);if(!w)return {quantity:0,cost:Infinity};const level=state.workers[id]||0;if(level>=MAX_WORKER_LEVEL)return {quantity:0,cost:Infinity};const discount=owns(state,'coupon') ? .85 : 1;const unit=l=>Math.ceil(w.cost*1.175**l*discount);if(state.district<w.unlockDistrict)return {quantity:0,cost:unit(level)};const requested=qty==='max'?MAX_WORKER_LEVEL-level:Math.min(MAX_WORKER_LEVEL-level,integer(qty,0,MAX_WORKER_LEVEL));let quantity=0,cost=0;for(;quantity<requested;quantity++){const next=unit(level+quantity);if(cost+next>state.cash+1e-9)break;cost+=next;}return {quantity,cost:quantity?cost:unit(level)};}
@@ -226,9 +263,11 @@ export function startShowtime(state,now=Date.now()){now=time(now,Date.now());if(
 export function awardShowtime(state,score,now=Date.now()){if(!state.showtime||state.showtime.claimed||now>state.showtime.endsAt+60000)return null;score=integer(score,0,100);if(score>0&&now<state.showtime.endsAt-1000)return null;state.showtime.claimed=true;state.showtimeBest=Math.max(state.showtimeBest,score);const reward={cash:Math.floor(Math.max(baseTap(state)*2,baseRate(state)*.8)*score),caps:score>=60?3:score>=40?2:score>=20?1:0};gain(state,reward.cash);state.caps=Math.min(1e12,state.caps+reward.caps);return reward;}
 export function spendCaps(state,id,now=Date.now()){
   const offer=CAP_OFFERS.find(o=>o.id===id);if(!offer||state.caps<offer.cost)return null;
+  now=time(now,Date.now());
+  if(id==='overtime'&&[state.speechReadyAt,state.boostReadyAt,state.showerReadyAt].every(until=>until<=now))return null;
   state.caps-=offer.cost;
   if(id==='snack')return {cash:gain(state,Math.floor(Math.max(400,baseRate(state)*60,baseTap(state)*30))),capsSpent:offer.cost};
-  now=time(now,Date.now());state.speechReadyAt=now;state.boostReadyAt=now;state.showerReadyAt=now;return {cash:0,capsSpent:offer.cost,resetSkills:true};
+  state.speechReadyAt=now;state.boostReadyAt=now;state.showerReadyAt=now;return {cash:0,capsSpent:offer.cost,resetSkills:true};
 }
 export function kstDay(now=Date.now()){return new Date(Math.min(time(now,Date.now())+32400000,8640000000000000)).toISOString().slice(0,10);}
 export function claimDaily(state,now=Date.now()){

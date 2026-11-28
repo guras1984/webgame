@@ -1,5 +1,5 @@
-const CACHE='penny-empire-v2';
-const FILES=['./','./index.html','./style.css','./arcade.css?v=1.1','./art.js?v=1.1','./app.js?v=1.1','./engine.js','./storage.js','./scene.js?v=1.1','./showtime.js','./icon.svg','./icon192.png','./icon512.png','./manifest.webmanifest'];
+const CACHE='penny-empire-v3';
+const FILES=['./','./index.html','./style.css','./arcade.css?v=1.2','./art.js?v=1.2','./app.js?v=1.2','./engine.js?v=1.2','./effects.js?v=1.2','./fever.css?v=1.2','./bowl.css?v=1.2','./storage.js','./scene.js?v=1.2','./scene3d.js?v=1.2','./cast3d.js?v=1.2','./street3d.js?v=1.2','./bustle3d.js?v=1.2','./bowls.js?v=1.2','./vendor/three.module.js','./vendor/three.core.min.js','./showtime.js','./icon.svg','./icon192.png','./icon512.png','./manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('penny-empire-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}return response}).catch(()=>caches.match(event.request).then(cached=>cached||(event.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
